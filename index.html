@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Meaning — Heart Coherence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4; --ink:#171717; --muted:#6a6a64; --line:rgba(0,0,0,.14);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --display:'Cinzel',serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--serif);
+  font-size:19px;line-height:1.65;-webkit-text-size-adjust:100%}
+em{font-style:italic} strong{font-weight:600}
+
+/* screens */
+.screen{display:block}
+.screen.hidden{display:none}
+.wrap,.instr-layout,.s2-preview-wrap,.session-main{
+  max-width:760px;margin:0 auto;padding:56px 26px 96px}
+.session-main,.s2-preview-wrap{padding-top:32px}
+
+/* labels / headings */
+.proj-title,.instr-heading,.stage-icon-label,.s2-preview-title,.completion h2,
+.stage2-completion h2,.completion-title,.s2c-title{font-family:var(--display)}
+.instr-sub,.theory-card-eyebrow,.dur-label,.depth-label,.depth-tab,.step-num,
+.stage-icon-sublabel,.session-title,.session-timer-disp,.s2s-phase-label,.phase-step-label,
+.breath-label,.s2s-chip,.s2-preview-eyebrow,.s2-mod-tag,.hint{
+  font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--muted)}
+
+/* intro */
+header{max-width:760px;margin:0 auto;padding:56px 26px 8px;text-align:center}
+.proj-title{font-size:15px;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
+.why-question-btn{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;
+  padding:9px 16px;margin-top:22px;border-radius:2px}
+.why-question-btn:hover{background:#fff}
+#whyAnswer{display:none;max-width:760px;margin:18px auto 0;padding:0 26px;text-align:left}
+#whyAnswer.show{display:block}
+#whyAnswer p{margin:0 0 1.05em}
+#stage-icons{max-width:760px;margin:30px auto 80px;padding:0 26px;
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.stage-icon{flex:1 1 150px;min-width:150px;border:1px solid var(--line);border-radius:3px;
+  padding:20px 16px;text-align:center;cursor:pointer;background:#fff}
+.stage-icon:hover{border-color:var(--ink)}
+.stage-icon[aria-disabled="true"]{opacity:.4;pointer-events:none;background:transparent}
+.stage-icon-label{font-size:14px;letter-spacing:.18em;color:var(--ink);margin-bottom:4px}
+
+/* top-level paths: Heart / Mind / Body */
+.is-hidden{display:none!important}
+.pillars{max-width:760px;margin:36px auto 0;padding:0 26px;
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.pillar{flex:0 1 168px;min-width:128px;border:1px solid var(--line);border-radius:3px;
+  background:#fff;color:var(--ink);cursor:pointer;padding:20px 16px;text-align:center;
+  font-family:var(--display);text-transform:uppercase;letter-spacing:.24em;font-size:15px;
+  transition:background .18s ease,color .18s ease,border-color .18s ease}
+.pillar:hover{border-color:var(--ink)}
+.pillar.pillar-active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pillar-sub{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);margin-top:7px}
+.pillar.pillar-active .pillar-sub{color:rgba(255,255,255,.72)}
+.pillar-panel{max-width:600px;margin:26px auto 80px;padding:34px 26px;text-align:center;
+  border:1px solid var(--line);border-radius:3px}
+.pillar-panel .pp-title{font-family:var(--display);font-size:22px;letter-spacing:.2em;
+  text-transform:uppercase;margin-bottom:10px}
+.pillar-panel .pp-note{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:19px}
+
+/* instructions */
+.instr-heading{font-size:clamp(22px,4vw,30px);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.instr-sub{margin-bottom:30px}
+.theory-lede{font-size:21px;font-style:italic;color:#3a3a36;margin-bottom:34px;
+  border-left:2px solid var(--line);padding-left:18px}
+.theory-card{border-top:1px solid var(--line);padding:20px 0}
+.theory-card-eyebrow{display:block;margin-bottom:6px}
+.theory-card-title{font-style:italic;font-size:20px;margin-bottom:8px}
+.theory-card-body{color:#2c2c28}
+.theory-divider{font-family:var(--display);text-transform:uppercase;letter-spacing:.2em;
+  font-size:13px;color:var(--muted);text-align:center;margin:42px 0 26px;
+  padding-top:26px;border-top:1px solid var(--line)}
+
+.step-block{display:flex;gap:16px;align-items:flex-start;margin:22px 0}
+.step-num{margin-top:5px;flex:0 0 auto;width:28px;font-size:13px}
+.step-title{font-size:21px;font-style:italic;margin-bottom:4px}
+.step-desc{color:#2c2c28}
+.instr-safety{font-size:16px;color:var(--muted);font-style:italic;
+  border-left:2px solid var(--line);padding-left:14px;margin-top:24px}
+
+.s2-depth-row,.depth-selector{display:flex;gap:18px;margin:30px 0 8px}
+.depth-tab{background:none;border:none;border-bottom:2px solid transparent;
+  cursor:pointer;padding:4px 0;color:var(--muted)}
+.depth-tab.active{color:var(--ink);border-bottom-color:var(--ink)}
+.depth-content,.s2-depth-block{display:none}
+.depth-content.active,.s2-depth-block.active{display:block}
+
+.dur-label{margin:42px 0 14px}
+.duration-row{display:flex;flex-wrap:wrap;gap:10px}
+.dur-btn,.s2-return,.session-end,.completion button,.stage2-completion button,
+.restart-btn,.s2c-btn,.s2-mod{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;
+  font-size:12px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:11px 18px;border-radius:2px;cursor:pointer}
+.dur-btn:hover,.s2-return:hover,.session-end:hover{border-color:var(--ink);background:var(--bg)}
+.s2-return{margin-top:14px}
+
+/* hide purely-visual / removed-voice machinery */
+.voice-options,.intro-overlay,.instr-body-col,.instr-footer-row .voice-options,
+#back-btn,.hrv-panel,.ci-field,.session-mini,.s-hrv-wrap,.hrv-wave{display:none}
+
+/* ---------- Stage One session (minimal breath pacer) ---------- */
+.session-hdr,.session-bar{max-width:760px;margin:0 auto;padding:22px 26px;
+  display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.session-timer-disp{font-size:13px;letter-spacing:.16em;color:var(--ink)}
+.session-end{padding:7px 14px}
+.breath-container{display:flex;flex-direction:column;align-items:center;margin:44px 0 30px}
+.breath-stage{position:relative;width:210px;height:210px;display:flex;align-items:center;justify-content:center}
+.breath-ball{width:128px;height:128px;border-radius:50%;border:1px solid var(--ink);
+  transform:scale(.8);transition:transform 5s linear}
+.breath-ball.inhale-state{transform:scale(1.55)}
+.breath-readout{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;pointer-events:none}
+.breath-label{font-size:12px}
+.breath-countdown{font-family:var(--mono);font-size:30px;color:var(--ink);line-height:1}
+.phase-step-label{text-align:center;margin-bottom:8px}
+.phase-text{text-align:center;font-size:21px;font-style:italic;max-width:560px;margin:0 auto}
+.progress,.progress-bar,.s2s-progress{height:2px;background:var(--line);max-width:760px;margin:46px auto 0}
+.progress-fill,.s2s-progress-fill{height:100%;width:0;background:var(--ink);transition:width 1s linear}
+
+/* ---------- Stage Two session ---------- */
+.s2s-mandala-wrap{text-align:center;margin:30px 0 18px}
+.s2s-orbit-label,#s2s-center{font-family:var(--display);text-transform:uppercase;
+  letter-spacing:.14em;font-size:clamp(20px,4vw,28px)}
+.s2s-panel{max-width:640px;margin:0 auto;text-align:center}
+.s2s-phase-label{margin-bottom:12px}
+.s2s-prompt{font-size:21px;font-style:italic;min-height:5em}
+.s2s-chain{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:680px;margin:30px auto 0}
+.s2s-chip{font-size:10px;border:1px solid var(--line);border-radius:2px;padding:6px 10px;cursor:pointer;color:var(--muted)}
+.s2s-chip.done{opacity:.55}
+.s2s-chip.active{border-color:var(--ink);color:var(--ink);background:var(--bg)}
+.s2s-chip.peek{outline:1px dashed var(--ink)}
+.fading{opacity:0;transition:opacity .3s}
+
+/* ---------- Stage Two preview ---------- */
+.s2-preview-title{font-size:clamp(22px,4vw,30px);letter-spacing:.1em;text-transform:uppercase}
+.s2-mod,.s2-module{border-top:1px solid var(--line);padding:18px 0}
+
+/* ---------- completion overlays ---------- */
+#completion,#stage2-completion{position:fixed;inset:0;background:var(--bg);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:30px;gap:18px;z-index:50}
+#completion.show,#stage2-completion.show{display:flex}
+#completion h2,#stage2-completion h2,.completion-title,.s2c-title{
+  font-size:clamp(22px,5vw,30px);letter-spacing:.14em;text-transform:uppercase}
+#completion p,#stage2-completion p{max-width:560px;font-size:20px;font-style:italic;color:#2c2c28}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="vignette"></div>
+<button class="back-btn hidden" id="back-btn">← Back</button>
+
+<!-- ================================================================
+     SCREEN 1 — INTRO
+     ================================================================ -->
+<div class="screen" id="screen-intro">
+  <!-- Full-page Vitruvian background -->
+  <div class="vitruvian-frame">
+    
+    
+  </div>
+  <!-- Parchment bands: cream fade zones for text readability -->
+  <div class="parchment-top"></div>
+  <div class="parchment-bottom"></div>
+  <header>
+    <div class="proj-title">Project Meaning</div>
+    <button type="button"
+            class="why-question-btn"
+            id="whyQuestionBtn"
+            onclick="toggleWhyAnswer()"
+            aria-expanded="false"
+            aria-controls="whyAnswer">Why? The Question that no longer begs. Click here.</button>
+    <div class="why-answer" id="whyAnswer" aria-hidden="true"> <section class="pm-intro-why" style="display:block; max-width:100%;">
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Why is PROJECT : MEANING heading in this direction?</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Because meaning is not produced by thought alone. It is produced by an organism. And if an organism is helping generate meaning, then any serious attempt to understand, heal or elevate meaning must go beneath ideas and into the body that is producing them.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">That is why this project heads in this direction. Because by the time a person explains reality, their physiology has often already weighted it. By the time a person forms a conclusion, their state has already influenced what feels true, what feels threatening, what feels possible, what feels hopeless and what feels worth doing.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Meaning sticks to state. State becomes the eyes before the eyes. State becomes the atmosphere through which perception is filtered before thought finishes forming itself. State becomes the pre-verbal vote cast over reality.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">This is why meaning is not just a philosophy problem, not just a concept problem, and not just a language problem. It is also a nervous system problem, a body problem, a signal problem, a memory problem, and a conditioning problem.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">This is why PROJECT : MEANING begins here. Activation, exercise, training. These are not motivational words. They are structural words.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Because reinforcement, conditioning and adaptation are already happening. Growth, change and the dyadic tether, the cycle of regeneration or degeneration, are already happening. A human being is not merely living. A human being is being patterned.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Patterned by repetition. Patterned by physiology. Patterned by relationship. Patterned by memory. Patterned by stress. Patterned by reward. Patterned by the meanings the organism learns to attach to what it repeatedly feels.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">So the question is not whether training is happening. The question is whether it is happening unconsciously, or deliberately.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">This is where emotion has to be re-understood. Emotion is not merely what culture often reduces it to. Not merely a feeling, not merely a mood, not merely a private colour added to experience.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Emotion is a directional force. A biasing signal. A patterned readiness state. A way the organism allocates salience, value, threat, attention and action. Emotion is the body weighting reality. Emotion is the nervous system leaning the world somewhere.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Emotion helps determine what becomes foreground, what becomes background, what becomes danger, what becomes invitation, what becomes meaning, what becomes imaginable, and what becomes impossible.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">And underneath emotion sits something deeper: conditioned signal, body-learning, autonomic habit, procedural memory, relational imprint, inherited predisposition, genetic architecture and epigenetic tuning.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">So what many people call “personality” may in large part be the visible weather of deeper invisible adaptation. Not just autobiographical memory, but state memory, threat memory, reward memory, relational memory, protective memory, developmental memory, and embodied memory.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">The body remembers in how it reacts. The body remembers in what it expects. The body remembers in what it prepares for before thought explains anything.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">An organism does not emerge from nowhere and then neutrally choose a worldview. It is recruited into one by what its body has learned is safe, by what its body has learned is dangerous, by what its body has learned to move toward, by what its body has learned to avoid, by what its body has learned to brace against, and by what its body has learned it can trust.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Emotion, then, is one of the principal currencies through which these deeper layers speak. And meaning is what those currencies purchase.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">This is why every emotional state tends to generate a certain kind of meaning about the world within, and the world at large. Anger is to hostility. Disgust is to rejection. Shame is to concealment. Fear is to threat. Depression is to isolation.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Happiness is to kindness. Curiosity is to exploration. Openness is to possibility. Peace is to integration. Love is to connection.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">But the deepest issue is not only how single emotions shape meaning. It is how emotional combinations can unlock an entire philosophy. Not just a thought. A philosophy. A lived metaphysic.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Apathy, depression and anger can become nihilism. Fear, shame and defeat can become submission. Disgust, threat and superiority can become prejudice. Pain, longing and idealisation can become obsession. Pride, insecurity and comparison can become domination.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">These combinations do not merely sit on top of ideology. They can hide behind it, reinforce it, disguise themselves as rationality, and even disappear inside the person living them.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Invert the pattern, and the philosophy changes. Care, happiness and peace become hope. Agency, warmth and openness become possibility. Safety, coherence and contact become trust. Dignity, groundedness and love become meaning that can build.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">What does this reveal? That many people do not first reason themselves into their worldview. They often feel themselves into it, then rationalise afterward.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Not because human beings are trivial machines, but because patterned systems produce patterned outputs. And a conditioned organism is a patterned system. The body has priors. The nervous system has habits. Emotion has routes. Attention has grooves. Identity has rehearsals.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">What culture often calls free personality may be, in part, a semi-automated expression of inherited, reinforced and embodied bio-emotional architecture. Personality is not a fixed blueprint. It is the weather of deeper blueprints.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">And beneath emotional weather sits emotional climate. Beneath climate sits conditioning. Beneath conditioning sits memory. Beneath memory sits embodiment. Beneath embodiment sits adaptation.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">A person, then, is not just thinking thoughts. A person is standing at the tip of an ancestral, developmental and relational spear.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">And the consciousness states produced by these emotional intersections? That is the meaning you are bartering with to create every other meaning or purpose in life: every ambition, every relationship, every moral conclusion, every spiritual conclusion, every sense of self, every threshold of courage, and every collapse into despair.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">All of it is negotiated through the meaning-field currently available to the organism. And that field is not neutral. It is shaped by the condition of the body that hosts it.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">This is why PROJECT : MEANING heads downward before it heads upward: downward into state, downward into signal, downward into pattern, and downward into the architecture beneath explanation.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Because if you do not understand the machinery producing meaning, you will mistake its outputs for truth. You will call conditioned worldview “clarity.” You will call defensive philosophy “insight.” You will call chronic collapse “who I am.” You will call inherited patterning “my nature.” You will call dysregulation “reality.”</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">That is why this project is heading in this direction. It is trying to separate signal from story, sensation from interpretation, pattern from identity, activation from truth, and embodied history from destiny.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">This is why the project moves from observation to intervention. From theory to practice. From diagnosis to training.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Signal anchoring. Coherence. Interoceptive mapping. State recognition. Meaning differentiation. Consciousness shifting. Embodied retraining.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Not as vague self-help. As nervous system training.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">Because if the body participates in constructing meaning, then training the body’s participation is not optional. It is central.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">PROJECT : MEANING is heading in this direction because it is trying to solve the problem at the level where the problem is being generated, not merely at the level where the person talks about it.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">It is about understanding how meaning is generated, inherited, embodied, conditioned, distorted, stabilised, upgraded and healed. It is about revealing that many of the meanings people live inside are not as chosen as they assume. And it is about training the organism to reclaim authorship where conditioning once ruled automatically.</p>
+
+  <p style="margin:0 0 1.15em 0; line-height:1.75;">PROJECT : MEANING is the study of how meaning lives in the nervous system, how it crystallises through emotion, how it is shaped by memory, how it inhabits the body, how it scales into consciousness, and how it can be retrained so that a human being is no longer unconsciously bartering with the lowest available meaning-state.</p>
+
+  <p style="margin:0; line-height:1.75;">But instead begins building upward: toward coherence, toward agency, toward flexibility, toward healing, toward dignity, and toward higher meaning.</p>
+</section>  </div>
+    
+  </header>
+
+
+  <!-- ─ STAGE NAVIGATION ICONS ─ placed beneath the vitruvian body.
+       Stage One (Heart Coherence) and Stage Two (Interoceptive Meaning)
+       are the two interactive anchors of the intro screen. The flex-row
+       container auto-centers and will accept further stages without
+       layout change. -->
+  <!-- ─ TOP-LEVEL PATHS ─ Heart opens the stages below; Mind and Body are sibling paths. -->
+  <nav class="pillars" aria-label="Choose a path">
+    <button type="button" class="pillar" id="pillar-heart" aria-pressed="false"
+            onclick="choosePillar('heart')">Heart<span class="pillar-sub">Coherence</span></button>
+    <button type="button" class="pillar" id="pillar-mind" aria-pressed="false"
+            onclick="choosePillar('mind')">Mind<span class="pillar-sub">Cognition</span></button>
+    <button type="button" class="pillar" id="pillar-body" aria-pressed="false"
+            onclick="choosePillar('body')">Body<span class="pillar-sub">Sensation</span></button>
+  </nav>
+
+  <!-- Placeholder shown for paths still in development (Mind / Body) -->
+  <div class="pillar-panel is-hidden" id="pillar-panel">
+    <div class="pp-title" id="pillar-panel-title">Mind</div>
+    <div class="pp-note">This path is in development.</div>
+  </div>
+
+  <div id="stage-icons" class="is-hidden">
+    <div class="stage-icon" id="stage1-icon"
+         role="button"
+         aria-label="Stage One — Heart Coherence"
+         onclick="showInstructions();">
+      
+      <!-- Nine sparkles around the heart — matching Stage 2's count,
+           size range (8-11px), and density. Warm amber tone kept. Delays
+           staggered across the 2.6s cycle at ~0.29s intervals so there's
+           always one near peak. -->
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <div class="stage-icon-label">Stage One</div>
+      <div class="stage-icon-sublabel">Heart Coherence</div>
+    </div>
+
+    <!-- ─ STAGE TWO ICON — Golden solar mandala, centered directly beneath
+         the Vitruvian figure. Opens Stage Two's instruction screen. ─ -->
+    <div class="stage-icon" id="stage2-icon"
+         role="button"
+         aria-label="Stage Two — Body-Sensation Mapping"
+         onclick="showStage2Preview();">
+      
+      <!-- 10 sparkles — major reduction. Just the 8 cardinal/corner
+           anchors + 2 center overlap. Fades fully between pulses, cycle 3.4s.
+           At any moment only 2-3 sparkles are even visible. -->
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <div class="stage-icon-label">Stage Two</div>
+      <div class="stage-icon-sublabel">Body-Sensation Mapping</div>
+    </div>
+
+    <!-- ─ STAGE THREE ICON (LOCKED) — State Shifting. Non-interactive;
+         placed on the same horizontal line as Stages One/Two beneath
+         the Vitruvian body. Locked until unlocked by prior stages. ─ -->
+    <div class="stage-icon" id="stage3-icon"
+         role="img"
+         aria-label="Stage Three — State Shifting (Locked)"
+         aria-disabled="true">
+      
+      <div class="stage-icon-label">Stage Three</div>
+      <div class="stage-icon-sublabel">State Shifting</div>
+    </div>
+
+    <!-- ─ STAGE FOUR ICON (LOCKED) — Mirror World. Non-interactive;
+         completes the four-symbol horizontal row of the intro screen. ─ -->
+    <div class="stage-icon" id="stage4-icon"
+         role="img"
+         aria-label="Stage Four — Mirror World (Locked)"
+         aria-disabled="true">
+      
+      <div class="stage-icon-label">Stage Four</div>
+      <div class="stage-icon-sublabel">Mirror World</div>
+    </div>
+  </div>
+
+  <!-- Bottom electrical heart, touch hint, and footer removed:
+       the golden Stage One icon above is now the sole interactive
+       element on this screen. -->
+</div>
+
+<!-- ================================================================
+     SCREEN 2 — INSTRUCTIONS
+     ================================================================ -->
+<div class="screen hidden" id="screen-instructions">
+  <div class="instr-layout">
+
+    <!-- HEADER (full-width band) -->
+    <div class="instr-header-row">
+      <div class="instr-heading">Heart Coherence</div>
+      <div class="instr-sub">Quick Coherence® &middot; HeartMath Institute</div>
+    </div>
+
+    <!-- ═══════════════ THEORY ═══════════════
+         Sits above the technique. Teaches the physiology so the
+         practitioner understands why the protocol is constructed
+         the way it is. Separate from the protocol below so the
+         two don't clutter each other. -->
+    <div class="instr-theory-row">
+
+      <p class="theory-lede">
+        The practice you are about to do is not a visualisation, a relaxation exercise
+        or a spiritual technique in disguise. It is a <em>physiological protocol. </em> 
+        A specific breathing cadence paired with a specific quality of felt
+        experience, producing a measurable state the cardiovascular, autonomic,
+        endocrine, and cortical systems enter together. The theory below exists so
+        that you know what is happening in your body when you practise, and why
+        love in particular is the feeling the body is being asked to sustain.
+      </p>
+
+      <div class="theory-grid">
+
+        <div class="theory-card">
+          <div class="theory-card-eyebrow">I &middot; The heart as an intelligent organ</div>
+          <div class="theory-card-title">Why love is already in the cells</div>
+          <div class="theory-card-body">
+            The heart is not a pump with feelings attached. It has its own nervous
+            system of roughly forty thousand sensory neurons (Armour's
+            neurocardiology) that <em>sense, learn and remember independently</em>
+            of the brain. which is why a transplanted, denervated heart continues
+            to beat coordinately. It is also an <strong>endocrine organ</strong>:
+            it synthesises oxytocin, with concentrations in the right atrium roughly
+            nineteen times higher than in uterine tissue (Jankowski et al.,
+            <em>PNAS</em>, 1998). Every experience of love and connection you have ever had. 
+            Being held, loving another, being loved. All of it has inscribed itself on this
+            tissue. The feeling of love is not retrieved from memory in the mind;
+            it is <strong>re-activated in tissue that already holds it</strong>. This
+            is why the instruction is to soften the chest and let it surface, not
+            to imagine or construct it.
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <div class="theory-card-eyebrow">II &middot; Resonance at 0.1 Hz</div>
+          <div class="theory-card-title">Why the breath is the carrier</div>
+          <div class="theory-card-body">
+            The cardiovascular loop, so the heart, baroreceptors, brainstem, vascular
+            tree; it has an intrinsic transit delay of roughly five seconds, giving it a natural <strong>resonance frequency near 0.1 Hz</strong>
+            (Lehrer &amp; Gevirtz, 2014). When you breathe at about six per minute,
+            respiration, heart rate, and blood pressure phase-align; heart-rate
+            variability amplitude saturates; the vagus nerve modulates the
+            sino-atrial node with each exhale; and the heart-rate trace smooths
+            into a clean sine wave. Balaji &amp; McCraty's analysis of <strong>1.8
+            million sessions</strong> (<em>Scientific Reports</em>, 2025) confirmed
+            this peak across the global population. The breath is not the point.
+            It is the carrier wave that allows the feeling to inscribe itself on
+            physiology.
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <div class="theory-card-eyebrow">III &middot; Why love, not just breath</div>
+          <div class="theory-card-title">What love adds that breath does not</div>
+          <div class="theory-card-body">
+            Breath alone at 0.1&nbsp;Hz produces coherence. Love on top of it
+            recruits four additional pathways. First, the
+            <strong>caregiving-and-reward network</strong> - medial orbitofrontal
+            cortex, anterior cingulate, ventral striatum, VTA - which uniquely
+            deactivates the amygdala and social-judgment circuitry (Bartels &amp;
+            Zeki, 2000, 2004). Second, <strong>oxytocin release</strong>, which
+            potentiates vagal efferent activity and independently suppresses
+            cortisol. Third, a narrow high-amplitude HRV spectral peak that
+            appreciation produces and anger does not, <em>even at matched
+            respiration</em> (McCraty et al., 1995). Fourth - and this is the
+            strongest cellular evidence - loving-kindness meditation protects
+            telomere length where attention-only mindfulness does not (Le Nguyen
+            et al., 2019). The love component, not just the attention component,
+            has cellular consequences.
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <div class="theory-card-eyebrow">IV &middot; Authenticity as physiology</div>
+          <div class="theory-card-title">Why sincerity is not a preference</div>
+          <div class="theory-card-body">
+            The oxytocin–vagal–reward axis does not reliably open for hollow performance. Duchenne-smile research links genuine enjoyment with involuntary eye-muscle recruitment and distinct frontal brain activity, while Gross and Levenson’s suppression work shows that performative emotional control can increase sympathetic load rather than produce clean regulation. But this does not mean feeling cannot be intensified. It means the system must begin from a sincere signal. Once honest warmth is online, attention can locate its bodily coordinates, follow its natural vector, and amplify it through alignment. A small true feeling can become powerful when strengthened along its own trajectory. A large forced feeling collapses because it is imposed against the organism’s truth. The technique therefore does not prohibit intensity; it prohibits falsification. Let the feeling come forward, find its coordinate, then move upward through its line of coherence.
+            
+          </div>
+        </div>
+
+      </div>
+
+      <div class="theory-divider">The Technique</div>
+
+    </div>
+
+    <!-- LEFT: Animated body -->
+    <div class="instr-body-col">
+      <div class="instr-body-container">
+        <!-- Breath rings centered on chest area -->
+        <div class="ring-wrap">
+          <div class="instr-ring" style="width:48px;height:48px;margin-top:22px;margin-left:-24px;left:50%;position:absolute;animation-delay:0s"></div>
+          <div class="instr-ring" style="width:70px;height:70px;margin-top:11px;margin-left:-35px;left:50%;position:absolute;animation-delay:.5s"></div>
+          <div class="instr-ring" style="width:96px;height:96px;margin-top:-2px;margin-left:-48px;left:50%;position:absolute;animation-delay:1s"></div>
+        </div>
+
+        
+      </div>
+
+      <!-- HRV panel -->
+      <div class="hrv-panel">
+        <div class="hrv-panel-label">Heart Rate Variability Pattern</div>
+        <div class="hrv-row">
+          <div class="hrv-row-label coherent">Coherent</div>
+          
+        </div>
+        <div class="hrv-row">
+          <div class="hrv-row-label incoherent">Incoherent</div>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Instructions -->
+    <div class="instr-text-col">
+
+      <!-- ════════════ UNIFIED INSTRUCTION ════════════
+           One seamless flow. Each step: a clear instruction and
+           the single mechanism that matters. Love is held from
+           step two through to the end of the session. -->
+      <div class="depth-content active">
+
+        <div class="step-block">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Breathe Through the Heart</div>
+            <div class="step-desc">
+              Rest your attention in the centre of the heart. Let the breath flow in and out through that spot. Five seconds in, five seconds out, unforced. At this cadence the cardiovascular system hits its natural resonance near 0.1 Hz and HRV smooths into a clean wave. The breath is the scaffolding.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Heart Feeling</div>
+            <div class="step-desc">
+              Activate a sincere feeling of love in the heart. Not as an idea held in the mind, but as a felt sense in the body - it is already there, in the tissue. Soften the chest and let it come forward. Breathe it through the heart as it arrives. This is the regenerative feeling you sustain for the rest of the session.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Deepen</div>
+            <div class="step-desc">
+              Stay with the love and deepen it. The effort stays, never so hard that it takes you away from the feeling, always enough to sustain it and move to a subtler, deeper and more powerful level. The longer it is sustained, the stronger it becomes.
+            </div>
+          </div>
+        </div>
+
+        <div class="instr-safety">
+          If attention to the heart feels distressing, open your eyes, shorten the session, and let <em>ease</em> lead before love.
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER (full-width band): voice left · duration right -->
+    <div class="instr-footer-row">
+      <div class="voice-options">
+        <div class="voice-options-label">Voice</div>
+        <label class="intro-toggle-row">
+          <input type="checkbox" id="intro-toggle" checked>
+          <span class="intro-toggle-label">Play 30-second introduction</span>
+        </label>
+        <label class="intro-toggle-row">
+          <input type="checkbox" id="zero-voice-toggle">
+          <span class="intro-toggle-label">Zero voiceover · silent session</span>
+        </label>
+      </div>
+
+      <div>
+        <div class="dur-label">Tap to Begin · Choose Duration</div>
+        <div class="duration-row">
+          <button class="dur-btn start" onclick="startWithDuration(900)">15 min</button>
+          <button class="dur-btn start" onclick="startWithDuration(1800)">30 min</button>
+          <button class="dur-btn start" onclick="startWithDuration(3600)">1 hr</button>
+          <button class="dur-btn start" onclick="startWithDuration(7200)">2 hr</button>
+          <button class="dur-btn start" onclick="startWithDuration(10800)">3 hr</button>
+          
+          
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================================================
+     SCREEN 3 — SESSION
+     ================================================================ -->
+<div class="screen hidden" id="screen-session">
+
+  <div class="session-hdr">
+    <div class="session-title" id="session-title-label">Heart Coherence · Introduction</div>
+    <div class="session-timer-disp" id="session-timer">00:30</div>
+    <button class="session-end" onclick="endSession()">End</button>
+  </div>
+
+  <!-- Full-screen intro overlay — sits over entire session screen -->
+  <div class="intro-overlay" id="intro-overlay">
+    <div class="intro-inner">
+      <div class="intro-orb-wrap">
+        <div class="intro-orb"></div>
+      </div>
+      <div class="intro-timer-row">
+        <div class="intro-cd-num" id="intro-cd-num">30</div>
+        <div class="intro-cd-label">seconds</div>
+      </div>
+      <div class="intro-text-block">
+        <div class="intro-line" id="intro-spoken-line">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="session-main">
+
+    <!-- Breath pacer -->
+    <div class="breath-container" id="breath-container">
+      
+
+      <div class="breath-stage">
+        <div class="breath-ball" id="breath-ball"></div>
+        <div class="breath-readout">
+          <div class="breath-label" id="breath-label"></div>
+          <div class="breath-countdown" id="breath-cd"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase instruction -->
+    <div class="phase-panel">
+      <div class="phase-step-label" id="phase-step-label">Step 1 · Heart-Focused Breathing</div>
+      <div class="phase-text" id="phase-text">Breathe in gently through the heart. Soften the chest and let the love that is already there come forward.</div>
+    </div>
+
+    <!-- Mini body + coherence indicators -->
+    <div class="session-body-row">
+      
+
+      <div class="coherence-indicators">
+        <div class="ci-row">
+          <div class="ci-dot" id="ci-breath"></div>
+          <div class="ci-label">Rhythm</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-dot" id="ci-heart"></div>
+          <div class="ci-label">Heart focus</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-dot" id="ci-feeling"></div>
+          <div class="ci-label">Feeling</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HRV wave -->
+    <div class="session-hrv-wrap">
+      <div class="session-hrv-label">Coherent HRV</div>
+      
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================================================
+     SCREEN 4 — STAGE TWO PREVIEW
+     Destination for the Stage Two icon on the intro screen.
+     Doctrinally faithful placeholder — shows the architecture of Stage 2
+     (Interoceptive Meaning) before its training modules are built.
+     ================================================================ -->
+<div class="screen hidden" id="screen-stage2">
+  <div class="s2-scroll">
+
+    <div class="s2-header">
+      <div class="s2-eyebrow">Stage Two</div>
+      <div class="s2-title">Body-Sensation Mapping</div>
+      <div class="s2-subtitle">Feeling the Architecture Within</div>
+    </div>
+
+    <div class="s2-lede">
+      Stage One calms the body. Stage Two teaches you to <strong>read</strong> what's in the
+      calmed body. These are two halves of one practice. Stage One turns the noise down; Stage
+      Two lets you hear what was always playing underneath. What you used to call &ldquo;a bad
+      mood&rdquo; turns out to have a shape. What you used to take as &ldquo;who I am&rdquo; turns
+      out to be a pattern. What felt inevitable turns out to be something you can work with.
+    </div>
+
+    <div class="s2-law">
+      <div class="s2-law-label">Core Design Law</div>
+      <div class="s2-law-text">
+        Notice → describe → rate your confidence → test under pressure → see how the body is
+        shaping meaning. See clearly before interpreting. A strong feeling isn't automatically
+        true. Feeling confident isn't the same as being right.
+      </div>
+    </div>
+
+    <div class="s2-modules">
+      <div class="s2-module">
+        <div class="s2-mod-code">2 A</div>
+        <div class="s2-mod-name">Finding Your Anchor</div>
+        <div class="s2-mod-desc">
+          Learn to put your attention <em>inside</em> a specific part of your body and hold it
+          there. A light hand on the upper chest, the side ribs, or the lower belly can help
+          at first - once attention can stay on its own, the hand comes away. The point is
+          steadiness: one region, held.
+        </div>
+      </div>
+
+      <div class="s2-module">
+        <div class="s2-mod-code">2 B</div>
+        <div class="s2-mod-name">Fine Noticing</div>
+        <div class="s2-mod-desc">
+          Put two very similar inner states next to each other, for instance breath in versus breath out,
+          just-before-swallowing versus just-after, hand on your chest versus hand lifted -
+          and judge which one carries the stronger sensation. Small, honest comparisons train
+          the eye for what's actually there, as opposed to what you expect or hope is there.
+        </div>
+      </div>
+
+      <div class="s2-module">
+        <div class="s2-mod-code">2 C</div>
+        <div class="s2-mod-name">The Seven Questions</div>
+        <div class="s2-mod-desc">
+          Pick one sensation in your body and walk it through seven questions:
+          <em>where is it · what does it feel like · how strong is it · is it moving · which
+          direction · is it one thing or several · what's its tone</em>. Describe in the
+          simplest physical words. No interpretation until the full walk is done.
+        </div>
+      </div>
+
+      <div class="s2-module">
+        <div class="s2-mod-code">2 D</div>
+        <div class="s2-mod-name">Testing a Fear</div>
+        <div class="s2-mod-desc">
+          When you're steady enough, deliberately raise a sensation you've been avoiding -
+          a faster heart, breathlessness, heat, trembling - and watch what you feared would
+          happen fail to happen. You are not trying to make the sensation go away. You are
+          giving the body a chance to learn, first-hand, that the sensation and the disaster
+          aren't the same thing. Small doses. Known exit. Only after Stage One is solid.
+        </div>
+      </div>
+
+      <div class="s2-module">
+        <div class="s2-mod-code">2 E</div>
+        <div class="s2-mod-name">From Sensation to Meaning</div>
+        <div class="s2-mod-desc">
+          Only after you've mapped a sensation clearly, watch how the body turns it into
+          meaning: <em>raw sensation → what grabs your attention → the interpretation you
+          jump to → what the body wants to do next</em>. See each step form. Name the emotion
+          in a single word if one fits. Watch the bridge build, and don't automatically cross
+          it just because it's there.
+        </div>
+      </div>
+    </div>
+
+    <div class="s2-closing">
+      Stage Two exists to make your inner life readable enough that you can actually <em>work
+      with it</em>. If you can't see it, you can't shape it.
+    </div>
+
+    <div class="s2-status">Training modules under construction · Unlocking in sequence</div>
+
+    <button class="dur-btn" onclick="showStage2Instructions()">Continue to Mapping &rsaquo;</button>
+    <button class="s2-return" onclick="showScreen('screen-intro')">Return to Beginning</button>
+
+  </div>
+</div>
+
+
+<!-- ================================================================
+     SCREEN — STAGE TWO INSTRUCTIONS
+     Destination of the Stage Two icon on the intro screen. Mirrors the
+     Stage One instruction architecture so the two flows feel continuous:
+     header · theory · technique · depth · duration · voice options.
+     ================================================================ -->
+<div class="screen hidden" id="screen-stage2-instructions">
+  <div class="instr-layout">
+
+    <!-- HEADER -->
+    <div class="instr-header-row">
+      <div class="instr-heading">Body-Sensation Mapping</div>
+      <div class="instr-sub">Stage Two &middot; Reading What's Happening Inside</div>
+    </div>
+
+    <!-- ═══════════════ THEORY ═══════════════
+         Explains, first, why Stage Two logically progresses from Stage One,
+         then grounds each claim in the strongest available research. -->
+    <div class="instr-theory-row">
+
+      <div class="theory-lede">
+        Stage One <em>calms the body</em>. Stage Two <em>learns to read the calmed body</em>.
+        These aren't two different practices - they're two steps of one practice. Calm without
+        clarity is still fog. You can feel steadier and still have no idea what's actually
+        moving inside you, or how your body is quietly shaping what you think everything
+        <em>means</em>. Stage Two is the part where the calm becomes useful.
+      </div>
+
+      <div class="theory-grid">
+
+        <div class="theory-card">
+          <div class="theory-card-eyebrow">I &middot; Why Stage Two follows Stage One</div>
+          <div class="theory-card-title">Calm is the starting line, not the finish</div>
+          <div class="theory-card-body">
+            Stage One's slow breathing (about five to six breaths per minute) puts your
+            heart, lungs, and nervous system into a rhythm that quiets the static. The body
+            gets steadier and more <strong>readable</strong>. But calm doesn't interpret itself.
+            It just makes the signal visible. Stage Two starts where Stage One ends: with a
+            body quiet enough that you can finally hear what's in it. Without that step, the
+            quiet stays quiet - useful, but unused.
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <div class="theory-card-eyebrow">II &middot; The body helps build meaning</div>
+          <div class="theory-card-title">What you feel is partly what the body decides it means</div>
+          <div class="theory-card-body">
+            A racing heart isn't just a racing heart. Depending on what the brain expects, the
+            same heartbeat can get read as fear, excitement, readiness, love, or awe. Your
+            brain is constantly guessing what the body's signals mean, and those guesses become
+            what you consciously feel. Stage Two doesn't try to reach in and rewire any of that
+            directly. It trains the one thing you <em>can</em> train: your skill at reading
+            what's actually there before you let the brain's guess run away with it.
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <div class="theory-card-eyebrow">III &middot; Three different skills, often confused</div>
+          <div class="theory-card-title">Accuracy, attention, and honesty are separate</div>
+          <div class="theory-card-body">
+            Three things often get lumped under &ldquo;being in touch with your body&rdquo;,
+            but they're actually different skills:
+            <strong>(1) Accuracy</strong> - how closely your read of a sensation matches
+            what's physically going on.
+            <strong>(2) Attention</strong> - how much you notice body signals in the first
+            place, as a general habit.
+            <strong>(3) Honest confidence</strong> - whether your certainty about a reading
+            matches how right you actually are.
+            Being strong in one doesn't mean you're strong in the others. A person can be
+            highly attentive and wildly inaccurate, or quietly correct and afraid to say so.
+            Stage Two trains each one separately.
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <div class="theory-card-eyebrow">IV &middot; Testing a fear, on purpose</div>
+          <div class="theory-card-title">The point isn't to feel less - it's to learn something new</div>
+          <div class="theory-card-body">
+            Some meaning only becomes visible when the body is <em>on</em>. Deliberately
+            raising your heart rate or breath for a minute and then noticing that the feared
+            disaster doesn't follow is one of the most effective tools that the anxiety-treatment
+            research has produced - not because you stop feeling the sensation, but because
+            the body learns, first-hand, that the sensation and the catastrophe aren't the same
+            event. Each round: name the specific thing you fear will happen, feel the sensation,
+            notice the prediction fail, and let the new learning settle. Length is set by
+            <em>that</em> - not by how quickly the fear drops.
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <div class="theory-card-eyebrow">V &middot; Safety and staying in range</div>
+          <div class="theory-card-title">You have to be steady before you can stress-test</div>
+          <div class="theory-card-body">
+            This only works if Stage One is already a reliable skill. Before doing any of the
+            harder work, you need a way to ground yourself in the room, a body sensation you
+            can return to for calm, and a clear exit. Work in <em>small doses</em> - raise
+            activation, come back to the anchor, raise again. Always staying in the range
+            you can actually handle. Do not use this protocol if you have untreated cardiac
+            or respiratory illness, active psychosis or severe dissociation, are in a panic
+            crisis, or have had recent acute trauma that hasn't been stabilised. Stop if
+            distressed. The body will tell you when it's had enough; the job is to listen.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="theory-divider">The Technique</div>
+
+    </div>
+
+    <!-- LEFT: The 7-dimension compass diagram -->
+    <div class="instr-body-col">
+      <div class="instr-body-container">
+        
+      </div>
+    </div>
+
+    <!-- RIGHT: Steps + depth selector -->
+    <div class="instr-text-col">
+
+      <!-- Depth selector — same architecture as Stage One -->
+      <div class="depth-selector">
+        <div class="depth-selector-label">Depth</div>
+        <div class="depth-tabs">
+          <button class="depth-tab active" data-s2-depth="beginner"
+                  onclick="setS2Depth('beginner')">Level 1</button>
+          <button class="depth-tab" data-s2-depth="intermediate"
+                  onclick="setS2Depth('intermediate')">Level 2</button>
+          <button class="depth-tab" data-s2-depth="expert"
+                  onclick="setS2Depth('expert')">Level 3</button>
+        </div>
+      </div>
+
+      <!-- Level 1 -->
+      <div class="depth-content s2-depth-block active" data-s2-depth="beginner">
+
+        <div class="step-block">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Arrive: settle in</div>
+            <div class="step-desc">
+              During the <strong>Arrive phase</strong>, let the breath remain slow and
+              low in the belly. Feel ground contact at the feet and seat. Allow one signal in
+              the body to announce itself. Whatever it is, wherever it is. You are not
+              searching. You are receiving.
+            </div>
+            <div class="step-tip">If nothing clearly comes forward, take the most available signal: breath at the nostrils, weight in the chair, warmth in the hands.</div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Map: traverse the seven dimensions</div>
+            <div class="step-desc">
+              During the <strong>Mapping phase</strong>, each dimension appears in turn: <em>Location · Quality · Intensity ·
+              Movement · Direction · Coherence · Meaning-tone</em>. Hold each one gently against
+              what is actually there. Describe in the simplest physical words. Do not explain.
+              Do not ask what the sensation means yet.
+            </div>
+            <div class="step-tip">Signal is the raw data. Story is what you add to it. Stay on signal.</div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Calibrate: confidence is not evidence</div>
+            <div class="step-desc">
+              During the <strong>Calibrate phase</strong>, ask: how confident am I,
+              on a 0–10 scale, in what I just mapped? Note the number without adjusting it.
+              Strong feelings often carry weak precision. A clear map is not the same as an
+              accurate one. Let confidence be its own variable.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">04</div>
+          <div>
+            <div class="step-title">Translate: watch how the meaning forms</div>
+            <div class="step-desc">
+              During the final <strong>Translate phase</strong>, notice what the
+              sensation is tempting you to conclude, to do, or to become. If a single word
+              fits the feeling, &ldquo;sadness&rdquo;, &ldquo;alertness&rdquo;,
+              &ldquo;tenderness&rdquo, whatever it is. Name it. Naming an emotion in a single word is one
+              of the simplest and best-supported ways to settle the nervous system down.
+              You are the reader, not the reading.
+            </div>
+          </div>
+        </div>
+
+        <div class="instr-safety">
+          <strong>Safety.</strong> If any signal becomes overwhelming, or if you tip into
+          numbness / dissociation, return immediately to the slow coherent breath from Stage
+          One, open the eyes, and orient to three things you can see in the room. Activation
+          is useful only while it remains <em>workable</em>. Stop if distressed.
+        </div>
+
+      </div>
+
+      <!-- Level 2 -->
+      <div class="depth-content s2-depth-block" data-s2-depth="intermediate">
+
+        <div class="step-block">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Arrive: settle into the quiet body</div>
+            <div class="step-desc">
+              Keep the slow breath going from Stage One. Roughly five to six breaths per
+              minute, whatever feels like your own natural slow rhythm. Drop below your inner
+              commentary. Let one body sensation rise up on its own - the one that's already
+              asking to be noticed, not one you're hunting for.
+            </div>
+            <div class="step-tip">Whatever comes up first is the sensation you work with. Commit to it for the whole session.</div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Hold attention inside the sensation</div>
+            <div class="step-desc">
+              Put your attention <em>inside</em> the part of your body holding the sensation,
+              rather than looking at it from outside. If it helps, rest a hand lightly on the
+              area - upper chest if it's around the heart, side ribs if it's the breath, lower
+              belly if it's in the gut. Then take the hand away once your attention can stay
+              on its own.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Walk the seven questions, in order</div>
+            <div class="step-desc">
+              Go through all seven, don't skip: <em>Location · Quality · Intensity · Movement ·
+              Direction · Coherence · Meaning-tone</em>. Stay close to the raw feel. Use the
+              simplest physical words: pressure, heat, density, pulsing, tightness, spread.
+              Resist jumping into what it <em>means</em>. Following the map is the practice.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">04</div>
+          <div>
+            <div class="step-title">Rate your confidence: separately from the map</div>
+            <div class="step-desc">
+              On a 0&ndash;10 scale: how sure are you that your map matches what's actually
+              there? Strong feelings often carry weak precision, and confident maps aren't
+              automatically right. Pay attention to where your confidence tends to run too
+              high or too low. That gap is exactly what this practice is training.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">05</div>
+          <div>
+            <div class="step-title">Name the emotion: one word, not a story</div>
+            <div class="step-desc">
+              In the last phase, put a single word or short phrase on the feeling, in the
+              present tense. &ldquo; Whether its a pulling sadness&rdquo;, &ldquo; or a bracing alertness&rdquo;.
+              Brain-imaging studies show that this kind of simple naming turns on a region of
+              the prefrontal cortex that settles the alarm parts of the brain. It's not the
+              same as telling yourself a story about why you feel that way. One word, no
+              narrative.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">06</div>
+          <div>
+            <div class="step-title">Watch the meaning form: swing back if you need to</div>
+            <div class="step-desc">
+              Notice the chain: <em>raw sensation → what grabs your attention → the
+              interpretation your mind jumps to → what the body wants to do next</em>.
+              See each step form. If the intensity climbs past what you can handle, swing
+              your attention back and forth. From the intense sensation to a calming anchor
+              (a warm hand, a slow breath, the ground under your feet), the body
+              re-learns that the peak isn't permanent.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Level 3 -->
+      <div class="depth-content s2-depth-block" data-s2-depth="expert">
+
+        <div class="step-block">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Settle in and pick your one sensation</div>
+            <div class="step-desc">
+              Keep the slow breath from Stage One going - roughly five to six breaths per
+              minute, the rhythm that feels natural for your body. Drop below your thoughts
+              about what's happening. Pick one body sensation that's already standing out
+              and commit to it for the whole session. If you keep switching sensations, you
+              lose the map.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Fine noticing: a quick calibration test</div>
+            <div class="step-desc">
+              Before mapping, do a small comparison. Put two very similar inner states side
+              by side - breath in versus breath out; just-before-swallowing versus
+              just-after; hand on your chest versus hand lifted - and judge which one carries
+              the stronger sensation. This is a quick tune-up for the kind of honest, careful
+              noticing the rest of the session depends on.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Walk the seven questions: first calm, then under mild activation</div>
+            <div class="step-desc">
+              Go through all seven questions on your chosen sensation, without skipping and
+              without interpreting. Interpretation comes later. If the session includes Step 5
+              (raising activation on purpose), walk the map once while calm, and again once
+              the body is activated - so you can see how the same sensation reads differently
+              when the body is turned up.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">04</div>
+          <div>
+            <div class="step-title">Rate your confidence: and note where it'll be wrong</div>
+            <div class="step-desc">
+              Three things to check, separately:
+              <strong>accuracy</strong> (does the map match what's actually happening?),
+              <strong>attention</strong> (how inside the body were you, versus watching from
+              outside?), and
+              <strong>honest confidence</strong> (does your certainty match how right you
+              likely are?).
+              After rating each, note where you'd expect to be most wrong. That prediction
+              is the thing you're training.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">05</div>
+          <div>
+            <div class="step-title">Raise activation on purpose: test a fear</div>
+            <div class="step-desc">
+              Only attempt this when Stage One is already steady and you have a clear way to
+              come back to calm. Raise the body's activation through a controlled lever:
+              30&ndash;60 seconds of fast breathing, a short breath-hold, or a minute of
+              light physical effort (push-ups, quick stairs). <em>Do not</em> use CO₂ or
+              prolonged hyperventilation outside clinical supervision. Before you begin, state
+              the specific thing you fear will happen in plain words: &ldquo;my chest pressure
+              will turn into a heart attack&rdquo;, &ldquo;this breathlessness will become
+              suffocation&rdquo;. Then feel the sensation. Watch the feared outcome fail to
+              arrive. Say out loud what actually happened. Drop any &ldquo;safety behaviours&rdquo;
+              you usually lean on. Stop if distress exceeds what you can handle.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">06</div>
+          <div>
+            <div class="step-title">Now let meaning form: and watch every step</div>
+            <div class="step-desc">
+              Interpretation is allowed now, but trace it all the way through:
+              <em>raw sensation → what grabs your attention → the interpretation you jump to
+              → what the body wants to do next</em>.
+              Put a single emotion word on the feeling before building any story around it.
+              Notice which interpretations are being pushed on you by the body's current
+              state. That push is what you're training yourself to see.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">07</div>
+          <div>
+            <div class="step-title">Close with the post-session question</div>
+            <div class="step-desc">
+              After the timer finishes, answer three questions out loud or on paper:
+              <em>What did I fear would happen? What actually happened? What did I learn?</em>
+              The learning from this kind of practice consolidates in the minutes <em>after</em>
+              the session, not during it, so this bit matters. Vary what you do across
+              sessions: different sensations, different contexts, different intensities.
+              so the learning doesn't get locked to a single situation.
+            </div>
+          </div>
+        </div>
+
+        <!-- Expert-only background note -->
+        <div class="instr-footnote">
+          <strong>What this is built on.</strong> This protocol is put together from
+          well-established clinical and research tools, translated into plain language: the
+          deliberate test-a-fear work that's been shown to be the most effective single part
+          of anxiety treatment; the model that says this works by <em>new learning</em>
+          rather than by fear &ldquo;wearing off&rdquo;; the brain-science of how sensations
+          get turned into feelings; the separation of <em>accuracy</em> from <em>attention</em>
+          from <em>honest confidence</em>; standard lab tasks for heart-rate and breath
+          discrimination; the trauma-informed rules of small doses, staying in range, and
+          going back to an anchor; and the research on naming an emotion as a nervous-system
+          regulator. Nothing here claims to reach in and rewire the brain directly. It
+          trains attention, naming, fine noticing, and honest confidence, which are the
+          things the evidence actually supports.
+          <br><br>
+          <strong>What it doesn't claim.</strong> &ldquo;Being in touch with your body&rdquo;
+          doesn't transfer cleanly between the heart, breath, and gut. You can be sharp on
+          one and dull on another. The old style of heartbeat-counting tests is known to be
+          unreliable. &ldquo;Coherence&rdquo; here refers to a specific, measurable rhythm
+          in the heart, not a mystical state. Stage Two is a <em>skill</em>, not a cure, and
+          the skill is: seeing your inner life clearly enough to work with it.
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ═══════════════ FOOTER: voice + duration ═══════════════ -->
+    <div class="instr-footer-row">
+      <div class="voice-options">
+        <div class="voice-options-label">Guidance</div>
+        <label class="intro-toggle-row">
+          <input type="checkbox" id="s2-intro-toggle" checked>
+          <span class="intro-toggle-label">Show on-screen prompts</span>
+        </label>
+        <label class="intro-toggle-row">
+          <input type="checkbox" id="s2-silent-toggle">
+          <span class="intro-toggle-label">Silent mode &middot; no voice guidance</span>
+        </label>
+      </div>
+
+      <div>
+        <div class="instr-footnote" style="margin-bottom:20px">
+          <strong>How long should I practise?</strong> Whatever length you pick, the session
+          always has the same four parts: <em>Arrive</em>, <em>Map</em> (seven questions, each
+          getting equal time), <em>Calibrate</em>, <em>Translate</em>.
+          <br><br>
+          <strong>1&nbsp;min</strong>: too short to actually train anything. Use this once
+          or twice just to get used to how the phases change.<br>
+          <strong>5&nbsp;min</strong>: Arrive 36&nbsp;s · Map 168&nbsp;s (24&nbsp;s per
+          question) · Calibrate 60&nbsp;s · Translate 36&nbsp;s. Good for daily Level 1
+          practice.<br>
+          <strong>10&nbsp;min</strong>: Arrive 72&nbsp;s · Map 336&nbsp;s (48&nbsp;s per
+          question) · Calibrate 120&nbsp;s · Translate 72&nbsp;s. The recommended working
+          length for Level 2, enough room to rate your confidence and name the emotion
+          without rushing.<br>
+          <strong>15&nbsp;min</strong>: Arrive 108&nbsp;s · Map 504&nbsp;s (72&nbsp;s per
+          question) · Calibrate 180&nbsp;s · Translate 108&nbsp;s. Enough time for Level 3,
+          including the quick fine-noticing warm-up and a second walk through the map after
+          you've raised activation.<br>
+          <strong>30&nbsp;min</strong>: Arrive 216&nbsp;s · Map 1008&nbsp;s (144&nbsp;s per
+          question) · Calibrate 360&nbsp;s · Translate 216&nbsp;s. The full length for the
+          &ldquo;test a fear&rdquo; work, long enough to walk the map once calm, raise
+          activation, and walk it again.<br>
+          <strong>60&nbsp;min</strong>: extended practice. Only use this if Stage One is
+          fully reliable for you <em>and</em> you have someone you can reach out to if you
+          need support.
+          <br><br>
+          <strong>Which length is right for me today?</strong> Use <em>5&ndash;10&nbsp;min</em>
+          for the basics: picking one sensation and walking it through the seven questions
+          cleanly. Use <em>10&ndash;15&nbsp;min</em> once you want to add the fine-noticing
+          warm-up and the three-part confidence check. Use <em>30&nbsp;min</em> only for
+          the test-a-fear protocol, and only after you've had several steady sessions at
+          shorter lengths. The timer doesn't know how you're doing. If activation climbs
+          past what you can handle, end the session no matter which phase you're in.
+        </div>
+        <div class="dur-label">Choose Duration · Tap to Begin</div>
+        <div class="duration-row">
+          <button class="dur-btn" onclick="startStage2WithDuration(900)">15 min</button>
+          <button class="dur-btn" onclick="startStage2WithDuration(1800)">30 min</button>
+          <button class="dur-btn" onclick="startStage2WithDuration(3600)">60 min</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================================================
+     SCREEN — STAGE TWO SESSION
+     Central mandala breathes. A single dimension label occupies the
+     center and traverses the 7-dimension chain during the mapping
+     phase. Calibration and translation phases follow with their own
+     instructional text.
+     ================================================================ -->
+<div class="screen hidden" id="screen-stage2-session">
+
+  <div class="session-hdr">
+    <div class="session-title">Stage Two &middot; Body-Sensation Mapping</div>
+    <div class="session-timer-disp" id="s2s-timer">05:00</div>
+    <button class="session-end" onclick="endStage2Session()">End</button>
+  </div>
+
+  <div class="session-main">
+
+    <!-- Central mandala -->
+    <div class="s2s-mandala-wrap">
+      
+      <div class="s2s-orbit-label" id="s2s-center">Arrive</div>
+    </div>
+
+    <!-- Phase + prompt -->
+    <div class="s2s-panel">
+      <div class="s2s-phase-label" id="s2s-phase-label">Phase &middot; Arrive</div>
+      <div class="s2s-prompt" id="s2s-prompt">Let the breath stay slow, about five to six breaths per minute. Feel the ground under you. Let one sensation in your body come forward on its own. Whatever it is, wherever it is. You're not searching. You're receiving. That first sensation is the one you'll work with for the whole session.</div>
+    </div>
+
+    <!-- Dimension chain (tracker) -->
+    <div class="s2s-chain" id="s2s-chain">
+      <div class="s2s-chip" data-dim="0" role="button" tabindex="0" onclick="peekStage2Dimension(0)">Location</div>
+      <div class="s2s-chip" data-dim="1" role="button" tabindex="0" onclick="peekStage2Dimension(1)">Quality</div>
+      <div class="s2s-chip" data-dim="2" role="button" tabindex="0" onclick="peekStage2Dimension(2)">Intensity</div>
+      <div class="s2s-chip" data-dim="3" role="button" tabindex="0" onclick="peekStage2Dimension(3)">Movement</div>
+      <div class="s2s-chip" data-dim="4" role="button" tabindex="0" onclick="peekStage2Dimension(4)">Direction</div>
+      <div class="s2s-chip" data-dim="5" role="button" tabindex="0" onclick="peekStage2Dimension(5)">Coherence</div>
+      <div class="s2s-chip" data-dim="6" role="button" tabindex="0" onclick="peekStage2Dimension(6)">Meaning-tone</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-fill" id="s2s-progress-fill"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Stage Two completion overlay -->
+<div id="stage2-completion">
+  <div class="s2c-title">Field Mapped</div>
+  <div class="s2c-text">
+    You moved from calming the body to reading it. You held one sensation, walked it through
+    seven questions, rated your confidence separately from what you saw, and watched how the
+    body turns a sensation into a meaning, without automatically going along with it. What
+    felt like one solid thing is actually three separate things: a sensation, an
+    interpretation, and what the body wants to do next. Carry this into the rest of your day:
+    every strong feeling is now a starting point, not a verdict.
+  </div>
+  <button class="s2c-btn" onclick="restartStage2ToIntro()">Return to Beginning</button>
+</div>
+
+<!-- Completion overlay -->
+<div class="completion-overlay" id="completion">
+  <div class="completion-title">Session Complete</div>
+  <div class="completion-text">
+    You trained the nervous system through love. Carry the slower breath, the open chest, and the warmth you generated into your next moment. Love leaves an ordered signature in the body. That signature, once cultivated, is always available again.
+  </div>
+  <button class="restart-btn" onclick="restartToIntro()">Return to Beginning</button>
+</div>
+
+<!-- ================================================================
+     JAVASCRIPT
+     ================================================================ -->
+<script>
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+function pad(n){ return String(n).padStart(2,'0'); }
+
+/* ---------- navigation ---------- */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.add('hidden'); });
+  var el = $(id);
+  if(el){ el.classList.remove('hidden'); el.scrollTop = 0; }
+  window.scrollTo(0,0);
+}
+function showInstructions(){ showScreen('screen-instructions'); }
+function showStage2Preview(){ showScreen('screen-stage2'); }
+function showStage2Instructions(){ showScreen('screen-stage2-instructions'); }
+
+/* top-level path chooser: Heart reveals the stages; Mind / Body show a placeholder */
+function choosePillar(name){
+  ['heart','mind','body'].forEach(function(p){
+    var b = $('pillar-'+p);
+    if(b){ var on = (p === name); b.classList.toggle('pillar-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  });
+  var stages = $('stage-icons'), panel = $('pillar-panel');
+  if(name === 'heart'){
+    if(stages) stages.classList.remove('is-hidden');
+    if(panel)  panel.classList.add('is-hidden');
+  } else {
+    if(stages) stages.classList.add('is-hidden');
+    if(panel){
+      panel.classList.remove('is-hidden');
+      var t = $('pillar-panel-title'); if(t) t.textContent = (name === 'mind') ? 'Mind' : 'Body';
+    }
+  }
+}
+
+function toggleWhyAnswer(){
+  var btn = $('whyQuestionBtn'), ans = $('whyAnswer');
+  if(!ans) return;
+  var open = ans.classList.toggle('show');
+  if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  ans.setAttribute('aria-hidden', open ? 'false' : 'true');
+}
+
+/* ============================ STAGE ONE ============================ */
+const PHASES = {
+  early: {
+    inhale: { label: 'Step 1 · Heart-Focused Breathing',
+      text: 'Breathe in gently through the heart. Soften the chest. The love is already in the body, let it come forward on its own.' },
+    exhale: { label: 'Step 1 · Heart-Focused Breathing',
+      text: 'Breathe out slowly through the heart. Unhurried. The rhythm alone is already quieting the nervous system.' }
+  },
+  middle: {
+    inhale: { label: 'Step 2 · Heart Feeling',
+      text: 'Breathe the love in. Not the idea of it, the felt warmth already present in the chest. Let it move through you.' },
+    exhale: { label: 'Step 2 · Heart Feeling',
+      text: 'Breathe the love out through the heart. You are training coherence through the signal itself.' }
+  },
+  late: {
+    inhale: { label: 'Step 3 · Deepen',
+      text: 'Breathe the love in. Deepen it. Move to a subtler, deeper and more powerful level.' },
+    exhale: { label: 'Step 3 · Deepen',
+      text: 'Breathe the love out. Sustain it. The longer it is held, the stronger it becomes.' }
+  }
+};
+
+var s1 = { total:0, rem:0, tick:null, bTo:null, bSec:null, phase:'inhale' };
+
+function s1PhaseKey(){
+  var p = 1 - s1.rem / s1.total;
+  return p < 0.33 ? 'early' : (p < 0.66 ? 'middle' : 'late');
+}
+function s1Timer(){
+  var t = $('session-timer'); if(t) t.textContent = pad(Math.floor(s1.rem/60)) + ':' + pad(s1.rem%60);
+}
+function s1Progress(){
+  var f = $('progress-fill'); if(f) f.style.width = ((1 - s1.rem/s1.total)*100).toFixed(2) + '%';
+}
+function s1Activate(id){ var e=$(id); if(e) e.classList.add('active'); }
+
+/* ---- temple bell: a soft, warm singing-bowl tone, lightly shimmering, in a long temple reverb. ----
+   No voices, no ambient drone. A near-pure low-ish fundamental with a slow detuned twin (a
+   gentle living shimmer), a soft octave, and one quiet inharmonic partial for true bowl
+   character — at this pitch that overtone lands near 950 Hz, well clear of the harsh 2-5 kHz
+   band, so it adds beauty without biting. The core tone is gently widened in stereo; a long,
+   warm convolution reverb gives the spacious, serene tail of a temple hall. Slow swelling
+   attack (no struck "ping"), quiet by design. */
+var _actx = null, _verb = null;
+function _audio(){
+  if(_actx) return _actx;
+  try { var AC = window.AudioContext || window.webkitAudioContext; if(AC) _actx = new AC(); }
+  catch(e){ _actx = null; }
+  return _actx;
+}
+function _reverbBus(ac){
+  if(_verb) return _verb;
+  // long impulse response: exponentially-decaying stereo noise, low-passed for a warm (not dead) tail
+  var sr = ac.sampleRate, len = Math.floor(sr * 4.5), buf = ac.createBuffer(2, len, sr);
+  for(var ch = 0; ch < 2; ch++){
+    var d = buf.getChannelData(ch), last = 0;
+    for(var i = 0; i < len; i++){
+      var env = Math.pow(1 - i / len, 2.5);
+      var n = (Math.random() * 2 - 1) * env;
+      last = last + 0.10 * (n - last);   // one-pole lowpass (~600 Hz) -> warm, spacious, no hiss
+      d[i] = last;
+    }
+  }
+  var conv = ac.createConvolver(); conv.buffer = buf;     // normalize=true keeps level steady
+  var wlp  = ac.createBiquadFilter(); wlp.type = 'lowpass'; wlp.frequency.value = 1800; wlp.Q.value = 0.2;
+  var wet  = ac.createGain(); wet.gain.value = 0.55;
+  var dry  = ac.createGain(); dry.gain.value = 0.90;
+  var send = ac.createGain(); send.gain.value = 1;
+  send.connect(dry); send.connect(conv); conv.connect(wlp); wlp.connect(wet);
+  dry.connect(ac.destination); wet.connect(ac.destination);
+  _verb = send;
+  return _verb;
+}
+function bowl(fund, peak, decay){
+  var ac = _audio(); if(!ac) return;
+  if(ac.state === 'suspended'){ try{ ac.resume(); }catch(e){} }
+  var dest = _reverbBus(ac);
+  var t = ac.currentTime;
+  peak  = (peak  == null) ? 0.08 : peak;
+  decay = decay || 3.5;
+
+  // gentle lowpass that closes as it decays -> mellow throughout, guarantees nothing bright
+  var lp = ac.createBiquadFilter();
+  lp.type = 'lowpass'; lp.Q.value = 0.3;
+  lp.frequency.setValueAtTime(2600, t);
+  lp.frequency.exponentialRampToValueAtTime(1100, t + decay * 0.5);
+  lp.connect(dest);
+
+  // [ratio, gain, decayScale, pan] — warm, with one soft inharmonic shimmer (safe at this low pitch)
+  var partials = [
+    [1.000, 1.00, 1.00, -0.30],   // fundamental, slightly left
+    [1.003, 0.70, 1.00,  0.30],   // detuned twin, slightly right -> wide living shimmer
+    [2.000, 0.26, 0.78,  0.00],   // soft octave, centred
+    [2.760, 0.07, 0.45,  0.18]    // characteristic bowl partial (~950 Hz here), brief, gentle
+  ];
+  partials.forEach(function(p){
+    var d = decay * p[2];
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.value = fund * p[0];
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak * p[1], t + 0.045);  // slow swelling attack
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g);
+    var tail = g;
+    if(p[3] && ac.createStereoPanner){
+      var pan = ac.createStereoPanner(); pan.pan.value = p[3];
+      g.connect(pan); tail = pan;
+    }
+    tail.connect(lp);
+    o.start(t); o.stop(t + d + 0.1);
+  });
+  // release this strike's filter after it has decayed (prevents node buildup over long sessions)
+  setTimeout(function(){ try { lp.disconnect(); } catch(e){} }, (decay + 0.4) * 1000);
+}
+// Breath cue: a soft strike that rings, then dissolves into the long reverb.
+// Inhale a perfect-fourth above the exhale — the same bowl, struck for in vs out.
+function breathBell(phase){ bowl(phase === 'inhale' ? 392.00 : 293.66, 0.08, 3.3); }
+// Completion: a fuller, long temple bell, then a lower strike — spacious and serene.
+function completeBell(){ bowl(392.00, 0.13, 8.5); setTimeout(function(){ bowl(293.66, 0.11, 9.5); }, 3000); }
+
+// ── Ambient pad ── a low, soft sustained drone that runs beneath the Stage One
+// session: the calm background layer the bell rings over. Built on its OWN
+// independent graph straight to the speakers — it shares nothing with the bell
+// synthesis, so it cannot change the bell sound (audio simply sums at output).
+// Tuned to D: an octave below the exhale tone and a fourth below the inhale
+// tone, so it sits consonantly under both strikes. Heavily low-passed -> warm
+// and dark, nothing bright. Swells in slowly, undulates gently, fades on stop.
+var _drone = null;
+function droneStart(){
+  if(_drone) return;                       // already running
+  var ac = _audio(); if(!ac) return;
+  if(ac.state === 'suspended'){ try{ ac.resume(); }catch(e){} }
+  var t = ac.currentTime;
+
+  var mix = ac.createGain(); mix.gain.value = 1;
+  var lp  = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 760; lp.Q.value = 0.4;
+  var env = ac.createGain();
+  env.gain.setValueAtTime(0.0001, t);
+  env.gain.exponentialRampToValueAtTime(0.55, t + 4.5);   // slow swell to a low, steady sustain
+  mix.connect(lp); lp.connect(env); env.connect(ac.destination);
+
+  // [freq, gain] — an open fifth on D, with a slightly detuned twin for a slow,
+  // living beat (~0.6 Hz). All pure sines below ~220 Hz: deep and unobtrusive.
+  var voices = [
+    [ 73.42, 0.060],   // D2  sub
+    [146.83, 0.075],   // D3  body
+    [147.42, 0.055],   // D3' detuned twin
+    [220.00, 0.045]    // A3  fifth, soft
+  ];
+  var oscs = [];
+  voices.forEach(function(v){
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = v[0]; g.gain.value = v[1];
+    o.connect(g); g.connect(mix); o.start(t); oscs.push(o);
+  });
+
+  // very slow amplitude undulation -> a gentle breathing motion under the bell
+  var lfo = ac.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.09;
+  var lfoGain = ac.createGain(); lfoGain.gain.value = 0.06;
+  lfo.connect(lfoGain); lfoGain.connect(env.gain); lfo.start(t);
+
+  _drone = { oscs: oscs, lfo: lfo, env: env, lp: lp, mix: mix, lfoGain: lfoGain };
+}
+function droneStop(){
+  var d = _drone; if(!d) return;
+  _drone = null;                           // allow a fresh start immediately
+  var ac = _audio(); if(!ac) return;
+  var t = ac.currentTime, fade = 3.0;
+  try {
+    d.env.gain.cancelScheduledValues(t);
+    d.env.gain.setValueAtTime(Math.max(d.env.gain.value, 0.0001), t);
+    d.env.gain.exponentialRampToValueAtTime(0.0001, t + fade);   // slow fade-out
+  } catch(e){}
+  setTimeout(function(){
+    try { d.oscs.forEach(function(o){ o.stop(); }); } catch(e){}
+    try { d.lfo.stop(); } catch(e){}
+    [d.lp, d.mix, d.env, d.lfoGain].forEach(function(n){ try{ n.disconnect(); }catch(e){} });
+  }, (fade + 0.3) * 1000);
+}
+
+function startWithDuration(secs){
+  s1.total = secs; s1.rem = secs; s1.phase = 'inhale';
+  showScreen('screen-session');
+  var ttl = $('session-title-label'); if(ttl) ttl.textContent = 'Heart Coherence · Active';
+  ['ci-breath','ci-heart','ci-feeling'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('active'); });
+  s1Timer(); s1Progress();
+  startBreath('inhale');
+  droneStart();                 // soft ambient pad underneath the bell
+  setTimeout(function(){ s1Activate('ci-breath'); }, 400);
+  setTimeout(function(){ s1Activate('ci-heart'); }, 4000);
+  setTimeout(function(){ s1Activate('ci-feeling'); }, 9000);
+  clearInterval(s1.tick);
+  s1.tick = setInterval(function(){
+    s1.rem--;
+    s1Timer(); s1Progress();
+    if(s1.rem <= 0){ s1Stop(); completeS1(); }
+  }, 1000);
+}
+
+function startBreath(phase){
+  s1.phase = phase;
+  breathBell(phase);
+  var ball = $('breath-ball'), label = $('breath-label'), cd = $('breath-cd');
+  var info = PHASES[s1PhaseKey()][phase];
+  var sl = $('phase-step-label'); if(sl) sl.textContent = info.label;
+  var pt = $('phase-text');      if(pt) pt.textContent = info.text;
+  if(label) label.textContent = (phase === 'inhale') ? 'Inhale' : 'Exhale';
+  if(ball) ball.classList.toggle('inhale-state', phase === 'inhale');
+
+  var c = 5; if(cd) cd.textContent = '5';
+  clearInterval(s1.bSec);
+  s1.bSec = setInterval(function(){
+    c--; if(cd) cd.textContent = c > 0 ? c : '';
+    if(c <= 0) clearInterval(s1.bSec);
+  }, 1000);
+
+  clearTimeout(s1.bTo);
+  s1.bTo = setTimeout(function(){
+    if(s1.rem > 0) startBreath(phase === 'inhale' ? 'exhale' : 'inhale');
+  }, 5000);
+}
+
+function s1Stop(){ clearInterval(s1.tick); clearTimeout(s1.bTo); clearInterval(s1.bSec); droneStop(); }
+function completeS1(){ completeBell(); var c=$('completion'); if(c) c.classList.add('show'); }
+function endSession(){ s1Stop(); restartToIntro(); }
+function restartToIntro(){
+  s1Stop();
+  ['ci-breath','ci-heart','ci-feeling'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('active'); });
+  var c=$('completion'); if(c) c.classList.remove('show');
+  showScreen('screen-intro');
+}
+
+/* ============================ STAGE TWO ============================ */
+function setS2Depth(depth){
+  document.querySelectorAll('.depth-tab[data-s2-depth]').forEach(function(t){
+    t.classList.toggle('active', t.dataset.s2Depth === depth);
+  });
+  document.querySelectorAll('.s2-depth-block[data-s2-depth]').forEach(function(b){
+    b.classList.toggle('active', b.dataset.s2Depth === depth);
+  });
+}
+
+const S2_DIMENSIONS = [
+  { label:'LOCATION',     prompt:'Okay, now. Where in the body is the sensation? Name the area in the simplest physical words: chest, throat, belly, jaw, hands, shoulders. Does it have a clear edge, or does it fade out into the surrounding area? Don\u2019t explain it yet. Just say where it is.' },
+  { label:'QUALITY',      prompt:'Okay, now. What does it feel like, as a pure sensation? Use plain physical words: pressure, heat, cold, tightness, hollowness, density, heaviness, lightness. Pick the word that actually fits, not the one that sounds deep.' },
+  { label:'INTENSITY',    prompt:'Okay, now. how strong is the sensation itself, on a 0 to 10 scale? Rate the sensation, not the emotion attached to it. A strong feeling can sit on top of a faint sensation, and a very physical sensation can carry almost no emotion. Keep them separate.' },
+  { label:'MOVEMENT',     prompt:'Okay, now. Is it still, or is it moving? Pulsing, spreading, rising, shrinking, flickering, throbbing? Is it steady, or does it come in waves? Describe the movement itself, not what you think the movement means.' },
+  { label:'DIRECTION',    prompt:'Okay, now. Which way is the sensation going? Toward you, away from you, up, down, inward, outward, radiating from a centre, shooting from one point to another? If there\u2019s no clear direction, say so. The sensation is simply staying put.' },
+  { label:'COHERENCE',    prompt:'Okay, now. Is the sensation one clear thing, or several things at once? Check four layers and see if they match up: the raw sensation, the image or picture it brings to mind, the thing the body wants to do, and the tone it carries. Are they pointing the same way, or pulling apart?' },
+  { label:'MEANING-TONE', prompt:'Okay, now. Before naming an emotion, what is the <em>tone</em> of the sensation? Pleasant, unpleasant, or neutral? Drawing you toward something, pushing you away, or holding still? If a short phrase fits, like &ldquo;a contracting alertness&rdquo; or &ldquo;a quiet pulling&rdquo;, use it.' }
+];
+
+const S2_PHASES = [
+  { k:'arrive', from:0.00, to:0.12, label:'Phase · Arrive',
+    prompts:[
+      'Okay now. Let the breath stay slow, about five to six breaths per minute. Feel the ground under your feet and seat. Let one sensation in your body come forward on its own. You are not searching for it; you are receiving it. Whatever shows up first is what you will work with.',
+      'Okay now. Commit to that sensation. Put your attention <em>inside</em> the part of the body holding it, rather than watching it from outside. If a light hand on your chest, side ribs, or lower belly helps, use it for a moment.'
+    ] },
+  { k:'mapping', from:0.12, to:0.68 },
+  { k:'calibrate', from:0.68, to:0.88, label:'Phase · Calibrate',
+    prompts:[
+      '<strong>Okay, now. Accuracy check.</strong> How closely does what you described match what is actually happening in the body? If you honestly can&rsquo;t tell, say so. A truthful &ldquo;I don&rsquo;t know&rdquo; is more accurate than a confident guess.',
+      '<strong>Okay, now. Attention check.</strong> How inside the body were you, versus watching from outside and narrating? Being inside isn\u2019t a performance; it\u2019s just where your attention actually was.',
+      '<strong>Okay, now. Confidence check.</strong> On a 0&ndash;10 scale, how sure are you about what you just described? Now notice: strong feelings often carry weak precision. The gap between your confidence and how right you likely are is exactly what we are training.'
+    ] },
+  { k:'translate', from:0.88, to:1.01, label:'Phase · Translate',
+    prompts:[
+      '<strong>Okay, now. What it grabs.</strong> What is this sensation doing to your attention right now? Is it making certain worries louder, or muting other things that usually matter to you?',
+      '<strong>Okay, now. What it suggests.</strong> What interpretation is the sensation pushing you toward? Threat, promise, obligation, shame, curiosity? Name the interpretation.',
+      '<strong>Okay, now. What the body wants to do.</strong> What is the body getting ready for? Move toward something, pull away, brace, soften, reach out, hide? This is the moment a sensation turns into meaning. Watch it form. Don&rsquo;t automatically go along with it. You are the reader, not the reading.'
+    ] }
+];
+
+var s2 = { total:0, rem:0, tick:null, lastDim:-1, lastPhase:null, lastSub:-1, peek:null };
+
+function startStage2WithDuration(secs){
+  s2.total = secs; s2.rem = secs; s2.lastDim = -1; s2.lastPhase = null; s2.lastSub = -1; s2.peek = null;
+  document.querySelectorAll('#s2s-chain .s2s-chip').forEach(function(c){ c.classList.remove('active','done','peek'); });
+  showScreen('screen-stage2-session');
+  renderStage2(true);
+  if(s2.tick) clearInterval(s2.tick);
+  s2.tick = setInterval(function(){
+    s2.rem--;
+    if(s2.rem <= 0){ clearInterval(s2.tick); s2.tick = null; showStage2Completion(); return; }
+    renderStage2(false);
+  }, 1000);
+}
+
+function renderStage2(force){
+  var t = $('s2s-timer'); if(t) t.textContent = pad(Math.floor(s2.rem/60)) + ':' + pad(s2.rem%60);
+  var pct = Math.min(1, 1 - (s2.rem / s2.total));
+  var bar = $('s2s-progress-fill'); if(bar) bar.style.width = (pct*100).toFixed(2) + '%';
+  if(s2.peek !== null) return;
+
+  var phase = S2_PHASES.find(function(p){ return pct >= p.from && pct < p.to; }) || S2_PHASES[0];
+
+  if(phase.k === 'mapping'){
+    var pp = (pct - phase.from) / (phase.to - phase.from);
+    var di = Math.min(S2_DIMENSIONS.length-1, Math.max(0, Math.floor(pp * S2_DIMENSIONS.length)));
+    var dim = S2_DIMENSIONS[di];
+    if(force || di !== s2.lastDim || s2.lastPhase !== 'mapping'){
+      setStage2Display(dim.label, 'Phase · Mapping · ' + (di+1) + ' / 7', dim.prompt);
+      updateStage2Chain(di); moveStage2Marker(di);
+      s2.lastDim = di; s2.lastPhase = 'mapping';
+    }
+  } else {
+    var subs = phase.prompts || [];
+    var pp2 = (pct - phase.from) / (phase.to - phase.from);
+    var si = subs.length ? Math.min(subs.length-1, Math.max(0, Math.floor(pp2 * subs.length))) : 0;
+    if(force || s2.lastPhase !== phase.k || si !== s2.lastSub){
+      var center = phase.k === 'arrive' ? 'Arrive' : (phase.k === 'calibrate' ? 'Calibrate' : 'Translate');
+      var lbl = subs.length > 1 ? (phase.label + ' · ' + (si+1) + ' / ' + subs.length) : phase.label;
+      setStage2Display(center, lbl, subs[si] || '');
+      if(phase.k === 'calibrate' || phase.k === 'translate'){
+        document.querySelectorAll('#s2s-chain .s2s-chip').forEach(function(c){ c.classList.remove('active'); c.classList.add('done'); });
+      } else {
+        document.querySelectorAll('#s2s-chain .s2s-chip').forEach(function(c){ c.classList.remove('active','done'); });
+      }
+      s2.lastPhase = phase.k; s2.lastDim = -1; s2.lastSub = si;
+    }
+  }
+}
+
+function setStage2Display(center, label, prompt){
+  var c = $('s2s-center'), l = $('s2s-phase-label'), p = $('s2s-prompt');
+  if(c && c.textContent !== center){
+    c.classList.add('fading');
+    setTimeout(function(){ c.textContent = center; c.classList.remove('fading'); }, 300);
+  }
+  if(l) l.textContent = label;
+  if(p && p.getAttribute('data-text') !== prompt){
+    p.classList.add('fading');
+    setTimeout(function(){ p.innerHTML = prompt; p.setAttribute('data-text', prompt); p.classList.remove('fading'); }, 320);
+  }
+}
+function updateStage2Chain(active){
+  document.querySelectorAll('#s2s-chain .s2s-chip').forEach(function(c){
+    var i = parseInt(c.dataset.dim, 10);
+    c.classList.remove('active','done');
+    if(i < active) c.classList.add('done'); else if(i === active) c.classList.add('active');
+  });
+}
+function moveStage2Marker(){ /* mandala marker removed with artwork — no-op */ }
+
+function peekStage2Dimension(idx){
+  if(typeof idx !== 'number' || idx < 0 || idx >= S2_DIMENSIONS.length) return;
+  if(s2.peek === idx){ exitStage2Peek(); return; }
+  s2.peek = idx;
+  var dim = S2_DIMENSIONS[idx];
+  document.querySelectorAll('#s2s-chain .s2s-chip').forEach(function(c){
+    c.classList.toggle('peek', parseInt(c.dataset.dim,10) === idx);
+  });
+  setStage2Display(dim.label, 'Re-reading · ' + dim.label + ' · tap again to return', dim.prompt);
+}
+function exitStage2Peek(){
+  if(s2.peek === null) return;
+  s2.peek = null;
+  document.querySelectorAll('#s2s-chain .s2s-chip').forEach(function(c){ c.classList.remove('peek'); });
+  s2.lastDim = -1; s2.lastPhase = null; s2.lastSub = -1;
+  renderStage2(true);
+}
+function showStage2Completion(){ var e=$('stage2-completion'); if(e) e.classList.add('show'); }
+function endStage2Session(){ if(s2.tick){ clearInterval(s2.tick); s2.tick=null; } showScreen('screen-intro'); }
+function restartStage2ToIntro(){
+  if(s2.tick){ clearInterval(s2.tick); s2.tick=null; }
+  var e=$('stage2-completion'); if(e) e.classList.remove('show');
+  showScreen('screen-intro');
+}
+</script>
+</body>
+</html>
